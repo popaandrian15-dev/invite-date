@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitație la Date ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Variabile cromatice pastel roz și tipografie */
+    :root {
+      --pink-bg-start: #fff5f9;
+      --pink-bg-mid: #ffe3ef;
+      --pink-bg-end: #ffd4e7;
+      --pink-frame: #ff9ec4;
+      --pink-card: #ffffff;
+      --pink-primary: #ff3b82;
+      --pink-secondary: #ff6aa2;
+      --ink-main: #2b1822;
+      --ink-muted: #7a5568;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(155deg, var(--pink-bg-start) 0%, var(--pink-bg-mid) 52%, var(--pink-bg-end) 100%);
+      color: var(--ink-main);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    /* Fundal decorativ cu inimioare plutitoare */
+    .hearts-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 59, 130, 0.16);
+      animation: riseHeart linear infinite;
+      user-select: none;
+    }
+
+    @keyframes riseHeart {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.95;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-112vh) rotate(24deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Tranziții fluide între pași */
+    @keyframes stepReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .step-anim {
+      animation: stepReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .float-gentle {
+      animation: floatGentle 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseLove {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.13);
+      }
+    }
+
+    .pulse-love {
+      animation: pulseLove 1.7s ease-in-out infinite;
+    }
+
+    /* Buton principal roz cu luciu subtil */
+    .btn-primary-pink {
+      background: linear-gradient(135deg, #ff6aa2 0%, #ff3b82 100%);
+      box-shadow: 0 10px 22px -6px rgba(255, 59, 130, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-primary-pink:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px -6px rgba(255, 59, 130, 0.58), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-primary-pink:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    /* Butoane secundare amuzante la Pasul 2 */
+    .btn-funny-yes {
+      background: #ffffff;
+      border: 2px solid #fbcfe8;
+      box-shadow: 0 6px 16px -6px rgba(244, 114, 182, 0.25);
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-funny-yes:hover {
+      background: #fff0f6;
+      border-color: #ff6aa2;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -6px rgba(255, 59, 130, 0.32);
+    }
+
+    .btn-funny-yes:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    /* Buton „Nu” jucăuș la Pasul 1 */
+    .btn-evade {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+
+    /* Carduri pentru selecție multiplă */
+    .multi-card {
+      background: #ffffff;
+      border: 2px solid #fce7f3;
+      box-shadow: 0 4px 14px rgba(244, 114, 182, 0.08);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .multi-card:hover {
+      border-color: #f9a8d4;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(244, 114, 182, 0.16);
+    }
+
+    .multi-card.is-selected {
+      background: linear-gradient(180deg, #fff5fa 0%, #ffe6f2 100%);
+      border-color: #ff3b82;
+      box-shadow: 0 8px 20px rgba(255, 59, 130, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .check-badge {
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .multi-card.is-selected .check-badge {
+      background-color: #ff3b82;
+      border-color: #ff3b82;
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-pink-950">
+  <!-- Fundal decorativ cu inimioare -->
+  <div id="heartsBackdrop" class="hearts-backdrop" aria-hidden="true"></div>
+
+  <!-- Container principal centrat -->
+  <main class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center px-3 py-5 sm:px-6 sm:py-8">
+    <!-- Cadru exterior pastel roz (card de telefon) -->
+    <div class="w-full max-w-md rounded-[2.25rem] bg-[#ff9ec4] p-2.5 sm:p-3 shadow-[0_24px_60px_-15px_rgba(219,39,119,0.35)] border-2 border-white/85">
+      <!-- Ecran interior -->
+      <div class="rounded-[1.85rem] bg-[#fff9fc] px-4 pt-4 pb-6 sm:px-6 sm:pt-5 sm:pb-7 flex flex-col min-h-[600px] sm:min-h-[640px]">
+
+        <!-- Antet cu buton Înapoi, indicator pas și bară de progres cu inimioară -->
+        <header class="mb-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <button
+              id="backButton"
+              type="button"
+              onclick="handleBackClick()"
+              aria-label="Înapoi"
+              class="w-10 h-10 rounded-full bg-pink-100 hover:bg-pink-200 active:scale-95 text-pink-700 flex items-center justify-center transition shadow-sm cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <span id="stepBadge" class="text-xs font-semibold uppercase tracking-wider text-pink-600 bg-pink-100/90 px-3.5 py-1 rounded-full">
+              Pasul 1 din 6
+            </span>
+
+            <!-- Spațiu simetric discret -->
+            <span class="w-10 h-10 flex items-center justify-center text-pink-300 text-base select-none" aria-hidden="true">
+              🌸
+            </span>
+          </div>
+
+          <!-- Bară de progres cu inimioară (dublu-click pe inimioară deschide panoul proprietar) -->
+          <div class="w-full h-3 bg-pink-100 rounded-full border border-pink-200/80 overflow-visible relative">
+            <div
+              id="progressFill"
+              class="h-full bg-gradient-to-r from-pink-400 to-rose-500 rounded-full transition-all duration-500 ease-out relative"
+              style="width: 16.66%;"
+            >
+              <button
+                id="progressHeartTrigger"
+                type="button"
+                ondblclick="toggleOwnerDrawer(true)"
+                aria-label="Inimioară progres"
+                class="absolute -right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center text-lg drop-shadow-sm select-none cursor-pointer focus:outline-none"
+              >
+                💖
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Conținutul activ al pasului -->
+        <section id="stepView" class="flex-1 flex flex-col justify-between"></section>
+
+        <!-- Mesaj prietenos / feedback (fără alert()) -->
+        <div
+          id="feedbackBox"
+          role="status"
+          aria-live="polite"
+          class="hidden mt-3 rounded-2xl bg-pink-100/95 border border-pink-300 px-3.5 py-2.5 text-center text-xs sm:text-sm font-medium text-pink-950 transition-all"
+        ></div>
+
+        <!-- Panou discret pentru proprietar (vizibil doar la ?owner=1, dublu-click pe inimioara din bara de progres sau Ctrl+Shift+O) -->
+        <section
+          id="ownerDrawer"
+          aria-label="Răspunsurile ei (pentru tine)"
+          class="hidden mt-4 rounded-3xl bg-white border-2 border-pink-300 p-4 text-left space-y-3 shadow-lg"
+        >
+          <div class="flex items-center justify-between gap-2 border-b border-pink-100 pb-2.5">
+            <div>
+              <h3 class="font-display text-base font-bold text-pink-950">Răspunsurile ei (pentru tine)</h3>
+              <p class="text-[11px] text-gray-600">Salvări locale + webhook opțional (<code class="text-pink-700">window.INVITE_WEBHOOK_URL</code>)</p>
+            </div>
+            <button
+              type="button"
+              onclick="toggleOwnerDrawer(false)"
+              class="px-2.5 py-1 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-800 text-xs font-semibold cursor-pointer"
+            >
+              Închide
+            </button>
+          </div>
+
+          <!-- Configurare / testare webhook -->
+          <div class="rounded-2xl bg-pink-50/80 border border-pink-200/80 p-3 space-y-2">
+            <label for="webhookUrlInput" class="block text-[11px] font-semibold text-pink-900">
+              URL Webhook (opțional — primește POST JSON la finalizarea pasului 5)
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="webhookUrlInput"
+                type="url"
+                placeholder="https://exemplu.ro/webhook"
+                oninput="handleWebhookInput(this.value)"
+                class="flex-1 rounded-xl bg-white border border-pink-200 focus:border-pink-400 focus:outline-none px-3 py-1.5 text-xs text-gray-800"
+              />
+              <button
+                type="button"
+                onclick="sendTestWebhook()"
+                class="px-3 py-1.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-semibold cursor-pointer shrink-0"
+              >
+                Testează POST
+              </button>
+            </div>
+            <p id="webhookStatusText" class="text-[11px] text-pink-800 font-medium"></p>
+          </div>
+
+          <!-- Lista răspunsurilor salvate -->
+          <div id="ownerSubmissionsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button
+              type="button"
+              onclick="clearAllSavedResponses()"
+              class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold border border-rose-200 cursor-pointer"
+            >
+              Șterge istoricul local
+            </button>
+            <span id="ownerCountLabel" class="text-xs font-semibold text-pink-800">0 răspunsuri</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* =========================================================================
+       CONFIGURARE GLOBALĂ OPȚIONALĂ PENTRU WEBHOOK
+       Poți seta direct în cod: window.INVITE_WEBHOOK_URL = 'https://...';
+       sau din panoul discret „Răspunsurile ei (pentru tine)”.
+       ========================================================================= */
+    if (typeof window.INVITE_WEBHOOK_URL !== 'string') {
+      window.INVITE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyHguwuoatPJRWmb1vflZ-73I_1kNYO2k_fuKO9otWhLtHxGFSGmzzmfoF8BbVckjMX/exec';
+    }
+
+    const STORAGE_KEY_SUBMISSIONS = 'invitatie_date_raspunsuri_v1';
+    const STORAGE_KEY_WEBHOOK = 'invitatie_date_webhook_url_v1';
+
+    const DATE_INVITE = '04.12.2026';
+    const TIME_INVITE = '19:30';
+
+    // Răspunsuri amuzante la Pasul 2 (toate duc spre „Da”)
+    const STEP2_FUNNY_REPLIES = [
+      {
+        id: 'Daaaa! N-aveam oricum scăpare 😍',
+        label: 'Daaaa! N-aveam oricum scăpare 😍',
+        note: 'Știam eu că n-ai cum să reziști! 😍'
+      },
+      {
+        id: 'Bine, m-ai prins, vin! 😁',
+        label: 'Bine, m-ai prins, vin! 😁',
+        note: 'Te-am prins cu mâța-n sac! Ne vedem! 😁❤️'
+      },
+      {
+        id: 'Clar DA, ai câștigat runda asta 🫣',
+        label: 'Clar DA, ai câștigat runda asta 🫣',
+        note: 'Runda asta e a noastră! Hai să vedem detaliile 🫣💕'
+      }
+    ];
+
+    // Opțiuni selecție multiplă — Pasul 4 (Mâncare)
+    const FOOD_CHOICES = [
+      { id: 'Fast-food', label: 'Fast-food', emoji: '🍕' },
+      { id: 'Sushi', label: 'Sushi', emoji: '🍱' },
+      { id: 'Mâncare tradițională', label: 'Mâncare tradițională', emoji: '🥧' },
+      { id: 'Mâncare georgiană', label: 'Mâncare georgiană', emoji: '🥟' },
+      { id: 'Carne sau pește', label: 'Carne sau pește', emoji: '🍗' }
+    ];
+
+    // Opțiuni selecție multiplă — Pasul 5 (După cină)
+    const AFTER_DINNER_CHOICES = [
+      { id: 'Să patinăm', label: 'Să patinăm', emoji: '⛸️' },
+      { id: 'Să ne plimbăm', label: 'Să ne plimbăm', emoji: '🚶' },
+      { id: 'Secret🤭, îți spun la urechiușă în privat', label: 'Secret🤭, îți spun la urechiușă în privat', emoji: '💕' }
+    ];
+
+    const NO_EVADE_TEXTS = [
+      'Nu 😒',
+      'Ești sigură? 🥺',
+      'Mai încearcă o dată 🤭',
+      'Butonul fuge de „Nu” 😅',
+      'Hai spre „Daaa” 💕',
+      'Tot „Nu”? Hai la subiectul 2 😄'
+    ];
+
+    // Starea curentă a invitației
+    const appState = {
+      step: 1,
+      totalSteps: 6,
+      initialAnswer: null, // 'Daaa 😊' sau 'Nu 😒'
+      cameFromNo: false, // marchează dacă a ajuns la Pasul 2 apăsând „Nu 😒” la Pasul 1
+      step2Reply: null, // răspunsul amuzant ales la Pasul 2
+      eveningConfirmed: false,
+      foods: [], // selecție multiplă
+      afterDinner: [], // selecție multiplă
+      noEvadeCount: 0,
+      noOffsetX: 0,
+      noOffsetY: 0,
+      finalizedThisRun: false,
+      submissions: []
+    };
+
+    let feedbackTimeoutId = null;
+
+    // Afișează un mesaj prietenos fără a folosi alert()
+    function showFeedback(message, isSuccess = false) {
+      const box = document.getElementById('feedbackBox');
+      if (!box) return;
+
+      box.textContent = message;
+      box.classList.remove(
+        'hidden',
+        'bg-pink-100/95',
+        'border-pink-300',
+        'text-pink-950',
+        'bg-emerald-50',
+        'border-emerald-300',
+        'text-emerald-900'
+      );
+
+      if (isSuccess) {
+        box.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+      } else {
+        box.classList.add('bg-pink-100/95', 'border-pink-300', 'text-pink-950');
+      }
+
+      if (feedbackTimeoutId) {
+        clearTimeout(feedbackTimeoutId);
+      }
+      feedbackTimeoutId = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3400);
+    }
+
+    function hideFeedback() {
+      const box = document.getElementById('feedbackBox');
+      if (box) {
+        box.classList.add('hidden');
+      }
+    }
+
+    // Încarcă răspunsurile salvate anterior din localStorage
+    function loadSavedSubmissions() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY_SUBMISSIONS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            appState.submissions = parsed;
+          }
+        }
+        const savedWebhook = window.localStorage.getItem(STORAGE_KEY_WEBHOOK);
+        if (savedWebhook && !window.INVITE_WEBHOOK_URL) {
+          window.INVITE_WEBHOOK_URL = savedWebhook;
+        }
+      } catch (err) {
+        console.error('Eroare la citirea din localStorage:', err);
+      }
+    }
+
+    // Salvează lista răspunsurilor în localStorage
+    function persistSubmissionsToStorage() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(appState.submissions));
+      } catch (err) {
+        console.error('Eroare la salvarea în localStorage:', err);
+      }
+    }
+
+    // Actualizează URL-ul de webhook configurat de proprietar
+    function handleWebhookInput(value) {
+      window.INVITE_WEBHOOK_URL = (value || '').trim();
+      try {
+        window.localStorage.setItem(STORAGE_KEY_WEBHOOK, window.INVITE_WEBHOOK_URL);
+      } catch (err) {
+        console.error('Eroare la salvarea URL-ului webhook:', err);
+      }
+      updateOwnerWebhookStatus();
+    }
+
+    function updateOwnerWebhookStatus() {
+      const inputEl = document.getElementById('webhookUrlInput');
+      const statusEl = document.getElementById('webhookStatusText');
+      const activeUrl = (window.INVITE_WEBHOOK_URL || '').trim();
+
+      if (inputEl && inputEl.value !== activeUrl) {
+        inputEl.value = activeUrl;
+      }
+
+      if (statusEl) {
+        statusEl.textContent = activeUrl
+          ? `Webhook activ: ${activeUrl}`
+          : 'Niciun webhook setat — răspunsurile se salvează automat în localStorage.';
+      }
+    }
+
+    // Construiește payload-ul complet cu răspunsurile ei
+    function buildAnswersPayload(isTest = false) {
+      return {
+        isTest: Boolean(isTest),
+        submittedAt: new Date().toLocaleString('ro-RO', {
+          dateStyle: 'medium',
+          timeStyle: 'short'
+        }),
+        timestampIso: new Date().toISOString(),
+        date: DATE_INVITE,
+        time: TIME_INVITE,
+        initialAnswer: appState.initialAnswer || 'Daaa 😊',
+        step2Reply: appState.step2Reply || (appState.eveningConfirmed ? 'Daaaa! 😍 😁' : 'Da'),
+        eveningConfirmed: Boolean(appState.eveningConfirmed),
+        foods: [...appState.foods],
+        afterDinner: [...appState.afterDinner]
+      };
+    }
+
+    // Trimite JSON-ul către webhook fără a bloca experiența ei în caz de eroare
+    async function postPayloadToWebhook(payload) {
+      const url = (window.INVITE_WEBHOOK_URL || '').trim();
+      if (!url) {
+        return { ok: false, reason: 'no_url' };
+      }
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+        return { ok: res.ok, reason: res.ok ? 'sent' : 'http_error' };
+      } catch (err) {
+        console.error('Eroare la trimiterea POST către webhook:', err);
+        return { ok: false, reason: 'network_error' };
+      }
+    }
+
+    // Trimite un POST de test din panoul proprietarului
+    async function sendTestWebhook() {
+      const url = (window.INVITE_WEBHOOK_URL || '').trim();
+      if (!url) {
+        showFeedback('Introdu mai întâi un URL de webhook valid.');
+        return;
+      }
+      const testPayload = buildAnswersPayload(true);
+      const result = await postPayloadToWebhook(testPayload);
+      if (result.ok) {
+        showFeedback('POST-ul de test a fost trimis cu succes către webhook!', true);
+      } else {
+        showFeedback('POST-ul de test a întâmpinat o eroare de rețea sau de server.');
+      }
+    }
+
+    // Finalizează invitația la trecerea de la pasul 5 la pasul 6
+    async function finalizeInvitation() {
+      if (appState.finalizedThisRun) return;
+      appState.finalizedThisRun = true;
+
+      const payload = buildAnswersPayload(false);
+      appState.submissions.unshift(payload);
+      persistSubmissionsToStorage();
+      renderOwnerSubmissions();
+
+      await postPayloadToWebhook(payload);
+
+      if (appState.step === 6) {
+        renderCurrentStep();
+      }
+    }
+
+    // Navigare între pași
+    function goToStep(targetStep) {
+      if (targetStep < 1 || targetStep > appState.totalSteps) return;
+      hideFeedback();
+      appState.step = targetStep;
+      renderCurrentStep();
+    }
+
+    function handleBackClick() {
+      if (appState.step === 3 && appState.cameFromNo) {
+        goToStep(2);
+        return;
+      }
+      if (appState.step > 1) {
+        goToStep(appState.step - 1);
+      } else {
+        showFeedback('Ești deja la primul pas al invitației.');
+      }
+    }
+
+    // Actualizează bara de progres și badge-ul pasului
+    function updateProgressHeader() {
+      const badge = document.getElementById('stepBadge');
+      const fill = document.getElementById('progressFill');
+      const backBtn = document.getElementById('backButton');
+
+      if (badge) {
+        badge.textContent = `Pasul ${appState.step} din ${appState.totalSteps}`;
+      }
+
+      if (fill) {
+        const pct = (appState.step / appState.totalSteps) * 100;
+        fill.style.width = `${pct}%`;
+      }
+
+      if (backBtn) {
+        backBtn.classList.toggle('opacity-40', appState.step === 1);
+      }
+    }
+
+    // Ilustrații SVG drăguțe pentru pașii 1–3
+    function renderSvgArt(stepNumber) {
+      if (stepNumber === 1) {
+        return `
+          <svg viewBox="0 0 240 156" class="w-44 h-32 mx-auto float-gentle" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Două pisicuțe și un trandafir">
+            <ellipse cx="120" cy="142" rx="78" ry="9" fill="#fce7f3"/>
+            <g transform="translate(34, 34)">
+              <path d="M14 26 L7 4 L28 16 Z" fill="#f4a261" stroke="#4a2c2a" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M52 20 L62 2 L68 24 Z" fill="#f4a261" stroke="#4a2c2a" stroke-width="2.5" stroke-linejoin="round"/>
+              <ellipse cx="42" cy="52" rx="30" ry="26" fill="#f6ad72" stroke="#4a2c2a" stroke-width="2.5"/>
+              <path d="M38 27 V36 M45 27 V36" stroke="#c86d3b" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="32" cy="49" r="3.5" fill="#4a2c2a"/>
+              <circle cx="52" cy="49" r="3.5" fill="#4a2c2a"/>
+              <circle cx="31" cy="48" r="1.2" fill="#fff"/>
+              <circle cx="51" cy="48" r="1.2" fill="#fff"/>
+              <ellipse cx="25" cy="56" rx="4.5" ry="2.5" fill="#ff8fab" opacity="0.75"/>
+              <ellipse cx="59" cy="56" rx="4.5" ry="2.5" fill="#ff8fab" opacity="0.75"/>
+              <path d="M39 55 L42 58 L45 55 Z" fill="#ff5d8f"/>
+              <path d="M37 60 Q42 64 47 60" stroke="#4a2c2a" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="72" cy="68" rx="9" ry="6" fill="#f6ad72" stroke="#4a2c2a" stroke-width="2.5"/>
+            </g>
+            <g transform="translate(106, 74)">
+              <path d="M6 16 Q14 34 10 54" stroke="#2d936c" stroke-width="3.5" stroke-linecap="round"/>
+              <ellipse cx="14" cy="36" rx="7" ry="3.5" transform="rotate(-25 14 36)" fill="#40b88a" stroke="#246e51" stroke-width="1.5"/>
+              <circle cx="7" cy="11" r="9" fill="#ff3b82" stroke="#9d174d" stroke-width="2"/>
+              <path d="M3 10 Q7 5 11 10 Q7 15 3 10 Z" fill="#ff85b3"/>
+            </g>
+            <g transform="translate(126, 32)">
+              <path d="M12 22 L18 2 L28 18 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M52 16 L70 4 L66 26 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="2.5" stroke-linejoin="round"/>
+              <ellipse cx="42" cy="52" rx="30" ry="26" fill="#ffffff" stroke="#4a2c2a" stroke-width="2.5"/>
+              <circle cx="30" cy="49" r="3.5" fill="#4a2c2a"/>
+              <circle cx="50" cy="49" r="3.5" fill="#4a2c2a"/>
+              <circle cx="29" cy="48" r="1.2" fill="#fff"/>
+              <circle cx="49" cy="48" r="1.2" fill="#fff"/>
+              <ellipse cx="23" cy="56" rx="4.5" ry="2.5" fill="#ff8fab" opacity="0.75"/>
+              <ellipse cx="57" cy="56" rx="4.5" ry="2.5" fill="#ff8fab" opacity="0.75"/>
+              <path d="M37 55 L40 58 L43 55 Z" fill="#ff5d8f"/>
+              <path d="M35 60 Q40 64 45 60" stroke="#4a2c2a" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="22" cy="64" rx="7" ry="5.5" fill="#fff" stroke="#4a2c2a" stroke-width="2.2"/>
+            </g>
+            <path d="M120 26 C120 20 111 17 108 23 C105 17 96 20 96 26 C96 33 108 40 108 40 C108 40 120 33 120 26 Z" fill="#ff4d8d" transform="translate(12, -10) scale(0.9)"/>
+          </svg>
+        `;
+      }
+
+      if (stepNumber === 2) {
+        return `
+          <svg viewBox="0 0 220 152" class="w-40 h-32 mx-auto float-gentle" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ursuleț drăguț cu inimioare">
+            <ellipse cx="110" cy="140" rx="64" ry="8" fill="#fce7f3"/>
+            <circle cx="74" cy="44" r="13" fill="#ffffff" stroke="#4a2c2a" stroke-width="2.5"/>
+            <circle cx="74" cy="44" r="6.5" fill="#fbcfe8"/>
+            <circle cx="146" cy="44" r="13" fill="#ffffff" stroke="#4a2c2a" stroke-width="2.5"/>
+            <circle cx="146" cy="44" r="6.5" fill="#fbcfe8"/>
+            <ellipse cx="110" cy="105" rx="34" ry="29" fill="#ffffff" stroke="#4a2c2a" stroke-width="2.5"/>
+            <ellipse cx="110" cy="66" rx="36" ry="30" fill="#ffffff" stroke="#4a2c2a" stroke-width="2.5"/>
+            <path d="M84 92 L136 92 L140 125 Q110 132 80 125 Z" fill="#d8f3dc" stroke="#4a2c2a" stroke-width="2.3" stroke-linejoin="round"/>
+            <path d="M92 64 Q97 58 102 64" stroke="#4a2c2a" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M118 64 Q123 58 128 64" stroke="#4a2c2a" stroke-width="2.8" stroke-linecap="round"/>
+            <ellipse cx="110" cy="70" rx="4.5" ry="3" fill="#4a2c2a"/>
+            <path d="M102 75 Q110 83 118 75 Z" fill="#ff758f" stroke="#4a2c2a" stroke-width="1.8"/>
+            <ellipse cx="66" cy="84" rx="10" ry="7" transform="rotate(-25 66 84)" fill="#ffffff" stroke="#4a2c2a" stroke-width="2.4"/>
+            <ellipse cx="154" cy="84" rx="10" ry="7" transform="rotate(25 154 84)" fill="#ffffff" stroke="#4a2c2a" stroke-width="2.4"/>
+            <path d="M52 28 C52 23 45 21 43 26 C41 21 34 23 34 28 C34 34 43 40 43 40 C43 40 52 34 52 28 Z" fill="#ff6aa2"/>
+            <path d="M182 32 C182 27 175 25 173 30 C171 25 164 27 164 32 C164 38 173 44 173 44 C173 44 182 38 182 32 Z" fill="#ff3b82"/>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 220 152" class="w-40 h-32 mx-auto float-gentle" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Iepuraș pe o inimă roz">
+          <path d="M110 140 C110 140 36 100 36 61 C36 41 54 29 72 29 C89 29 103 39 110 51 C117 39 131 29 148 29 C166 29 184 41 184 61 C184 100 110 140 110 140 Z" fill="#ffc2d9" stroke="#ff6aa2" stroke-width="2.5"/>
+          <ellipse cx="98" cy="29" rx="7.5" ry="22" transform="rotate(-10 98 29)" fill="#fff0f6" stroke="#4a2c2a" stroke-width="2.3"/>
+          <ellipse cx="98" cy="30" rx="3.5" ry="14" transform="rotate(-10 98 30)" fill="#ff9ebb"/>
+          <ellipse cx="122" cy="31" rx="7.5" ry="20" transform="rotate(12 122 31)" fill="#fff0f6" stroke="#4a2c2a" stroke-width="2.3"/>
+          <ellipse cx="122" cy="32" rx="3.5" ry="12" transform="rotate(12 122 32)" fill="#ff9ebb"/>
+          <ellipse cx="110" cy="85" rx="22" ry="18" fill="#fff0f6" stroke="#4a2c2a" stroke-width="2.3"/>
+          <circle cx="110" cy="57" r="21" fill="#fff0f6" stroke="#4a2c2a" stroke-width="2.3"/>
+          <circle cx="102" cy="56" r="2.8" fill="#4a2c2a"/>
+          <circle cx="118" cy="56" r="2.8" fill="#4a2c2a"/>
+          <ellipse cx="96" cy="61" rx="4" ry="2.2" fill="#ff8fab" opacity="0.8"/>
+          <ellipse cx="124" cy="61" rx="4" ry="2.2" fill="#ff8fab" opacity="0.8"/>
+          <circle cx="110" cy="60" r="2.5" fill="#ff3b82"/>
+          <path d="M105 65 Q110 69 115 65" stroke="#4a2c2a" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // Deplasează jucăuș butonul „Nu” la hover/touch fără a bloca click-ul dacă insistă
+    function moveNoButtonPlayfully() {
+      appState.noEvadeCount += 1;
+      const dirX = appState.noEvadeCount % 2 === 0 ? -1 : 1;
+      const dirY = Math.floor(appState.noEvadeCount / 2) % 2 === 0 ? -1 : 1;
+
+      appState.noOffsetX = dirX * (14 + (appState.noEvadeCount % 3) * 12);
+      appState.noOffsetY = dirY * (6 + (appState.noEvadeCount % 2) * 8);
+
+      const noBtn = document.getElementById('evadeNoBtn');
+      if (noBtn) {
+        const idx = Math.min(appState.noEvadeCount, NO_EVADE_TEXTS.length - 1);
+        noBtn.textContent = NO_EVADE_TEXTS[idx];
+        noBtn.style.transform = `translate(${appState.noOffsetX}px, ${appState.noOffsetY}px)`;
+      }
+    }
+
+    // Când apasă „Nu 😒” la Pasul 1: trece direct la Pasul 2 (Subiectul 2)
+    function handleNoClick(event) {
+      if (event) {
+        event.preventDefault();
+      }
+      appState.initialAnswer = 'Nu 😒';
+      appState.cameFromNo = true;
+      appState.noEvadeCount += 1;
+      goToStep(2);
+      showFeedback('Aaa, ai vrut să glumești, nu? 😄 Varianta este doar Da! 😉', true);
+    }
+
+    // Când apasă „Daaa 😊” la Pasul 1: trece tot la Pasul 2 (confirmarea serii)
+    function handleYesStep1() {
+      appState.initialAnswer = 'Daaa 😊';
+      appState.cameFromNo = false;
+      goToStep(2);
+    }
+
+    // Confirmă seara cu butonul principal „Daaaa! 😍 😁” la Pasul 2 și avansează la Pasul 3
+    function handleConfirmStep2Main() {
+      appState.step2Reply = 'Daaaa! 😍 😁';
+      appState.eveningConfirmed = true;
+      goToStep(3);
+      showFeedback('Super! Hai să vedem detaliile întâlnirii ❤️', true);
+    }
+
+    // Selectează unul dintre răspunsurile amuzante la Pasul 2 și avansează spre Pasul 3
+    function handleStep2FunnyChoice(replyId, noteText) {
+      appState.step2Reply = replyId;
+      appState.eveningConfirmed = true;
+      goToStep(3);
+      if (noteText) {
+        showFeedback(noteText, true);
+      }
+    }
+
+    // Comută selecția multiplă pentru mâncare (Pasul 4)
+    function toggleFoodChoice(foodId) {
+      const position = appState.foods.indexOf(foodId);
+      if (position === -1) {
+        appState.foods.push(foodId);
+      } else {
+        appState.foods.splice(position, 1);
+      }
+      renderCurrentStep();
+    }
+
+    // Validare la trecerea de la Pasul 4 la Pasul 5
+    function handleContinueFromFoods() {
+      if (appState.foods.length === 0) {
+        showFeedback('Alege cel puțin o opțiune care îți face cu ochiul 🫣');
+        return;
+      }
+      goToStep(5);
+    }
+
+    // Comută selecția multiplă pentru activități după cină (Pasul 5)
+    function toggleAfterDinnerChoice(optionId) {
+      const position = appState.afterDinner.indexOf(optionId);
+      if (position === -1) {
+        appState.afterDinner.push(optionId);
+      } else {
+        appState.afterDinner.splice(position, 1);
+      }
+      renderCurrentStep();
+    }
+
+    // Validare și finalizare la Pasul 5
+    async function handleFinalizeStep5() {
+      if (appState.afterDinner.length === 0) {
+        showFeedback('Alege cel puțin o idee pentru după cină 💕');
+        return;
+      }
+      goToStep(6);
+      await finalizeInvitation();
+    }
+
+    // Randează pasul curent în containerul #stepView
+    function renderCurrentStep() {
+      updateProgressHeader();
+      const view = document.getElementById('stepView');
+      if (!view) return;
+
+      let markup = '';
+
+      if (appState.step === 1) {
+        const noLabel = NO_EVADE_TEXTS[Math.min(appState.noEvadeCount, NO_EVADE_TEXTS.length - 1)];
+        markup = `
+          <div class="step-anim flex-1 flex flex-col justify-between text-center">
+            <div class="my-auto py-2">
+              <div class="mb-4 rounded-3xl bg-pink-50/90 border border-pink-100 py-3 px-2">
+                ${renderSvgArt(1)}
+              </div>
+              <h1 class="font-display text-2xl sm:text-[1.7rem] font-bold text-gray-900 leading-snug">
+                Vrei să mergi cu mine la un date? 😊
+              </h1>
+            </div>
+
+            <div class="pt-4 space-y-3">
+              <button
+                type="button"
+                onclick="handleYesStep1()"
+                class="btn-primary-pink w-full py-4 px-6 rounded-2xl text-white font-display font-semibold text-lg tracking-wide cursor-pointer"
+              >
+                Daaa 😊
+              </button>
+
+              <div class="min-h-[48px] flex items-center justify-center">
+                <button
+                  id="evadeNoBtn"
+                  type="button"
+                  onmouseenter="moveNoButtonPlayfully()"
+                  ontouchstart="moveNoButtonPlayfully()"
+                  onclick="handleNoClick(event)"
+                  style="transform: translate(${appState.noOffsetX}px, ${appState.noOffsetY}px);"
+                  class="btn-evade py-2.5 px-6 rounded-2xl bg-slate-200/90 hover:bg-slate-300 text-slate-700 font-semibold text-sm border border-slate-300/80 cursor-pointer"
+                >
+                  ${escapeHtml(noLabel)}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (appState.step === 2) {
+        if (appState.cameFromNo) {
+          const funnyButtons = STEP2_FUNNY_REPLIES.map((item, idx) => {
+            const isPrimaryStyle = idx === 0;
+            return `
+              <button
+                type="button"
+                onclick="handleStep2FunnyChoice('${escapeAttr(item.id)}', '${escapeAttr(item.note)}')"
+                class="${isPrimaryStyle ? 'btn-primary-pink text-white font-semibold' : 'btn-funny-yes text-gray-900 font-semibold'} w-full py-3.5 px-4 rounded-2xl text-sm sm:text-base cursor-pointer"
+              >
+                ${escapeHtml(item.label)}
+              </button>
+            `;
+          }).join('');
+
+          markup = `
+            <div class="step-anim flex-1 flex flex-col justify-between text-center">
+              <div class="my-auto py-1">
+                <div class="mb-3 rounded-3xl bg-pink-50/90 border border-pink-100 py-2.5 px-2">
+                  ${renderSvgArt(2)}
+                </div>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-gray-900 leading-snug mb-2">
+                  Aaa, ai vrut să glumești, nu? 😄
+                </h2>
+                <p class="text-xs sm:text-sm font-semibold text-pink-700 bg-pink-100/90 inline-block px-3.5 py-1.5 rounded-full leading-snug">
+                  Sistemul nu recunoaște „Nu”-ul ăsta — varianta este doar Da! Hai să vedem ce-am pregătit...
+                </p>
+              </div>
+
+              <div class="pt-3 space-y-2.5">
+                <button
+                  type="button"
+                  onclick="handleConfirmStep2Main()"
+                  class="btn-primary-pink w-full py-3.5 px-4 rounded-2xl text-white font-display font-semibold text-base cursor-pointer"
+                >
+                  Daaaa! 😍 😁
+                </button>
+                ${funnyButtons}
+              </div>
+            </div>
+          `;
+        } else {
+          markup = `
+            <div class="step-anim flex-1 flex flex-col justify-between text-center">
+              <div class="my-auto py-1">
+                <div class="mb-3 rounded-3xl bg-pink-50/90 border border-pink-100 py-2.5 px-2">
+                  ${renderSvgArt(2)}
+                </div>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-gray-900 leading-snug mb-2">
+                  Chiar vrei să-ți petreci această seară cu mine? 🤭
+                </h2>
+                <p class="text-xs sm:text-sm font-medium text-pink-800/85">
+                  Varianta „Nu” nici nu se acceptă 🫣
+                </p>
+              </div>
+
+              <div class="pt-3">
+                <button
+                  type="button"
+                  onclick="handleConfirmStep2Main()"
+                  class="btn-primary-pink w-full py-4 px-5 rounded-2xl text-white font-display font-semibold text-lg tracking-wide cursor-pointer"
+                >
+                  Daaaa! 😍 😁
+                </button>
+              </div>
+            </div>
+          `;
+        }
+      } else if (appState.step === 3) {
+        markup = `
+          <div class="step-anim flex-1 flex flex-col justify-between text-center">
+            <div class="my-auto py-1">
+              <div class="mb-3 rounded-3xl bg-pink-50/90 border border-pink-100 py-2.5 px-2">
+                ${renderSvgArt(3)}
+              </div>
+              <p class="text-sm sm:text-base font-medium text-gray-800 leading-relaxed mb-4 px-1">
+                Te rog să fii gata la ora indicată, în măsura posibilităților 🙂
+              </p>
+
+              <div class="grid grid-cols-2 gap-3 text-left">
+                <div class="rounded-2xl bg-white border-2 border-pink-200 p-3.5 shadow-sm">
+                  <span class="block text-xs font-semibold uppercase tracking-wider text-pink-500 mb-1">
+                    Data
+                  </span>
+                  <span class="font-display text-lg font-bold text-gray-900">
+                    ${DATE_INVITE}
+                  </span>
+                </div>
+
+                <div class="rounded-2xl bg-white border-2 border-pink-200 p-3.5 shadow-sm">
+                  <span class="block text-xs font-semibold uppercase tracking-wider text-pink-500 mb-1">
+                    Ora
+                  </span>
+                  <span class="font-display text-lg font-bold text-gray-900">
+                    ${TIME_INVITE}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <button
+                type="button"
+                onclick="goToStep(4);"
+                class="btn-primary-pink w-full py-4 px-5 rounded-2xl text-white font-display font-semibold text-base sm:text-lg tracking-wide cursor-pointer"
+              >
+                Ești curioasă ce va urma? ❤️
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (appState.step === 4) {
+        const foodCards = FOOD_CHOICES.map((choice) => {
+          const selected = appState.foods.includes(choice.id);
+          return `
+            <button
+              type="button"
+              onclick="toggleFoodChoice('${escapeAttr(choice.id)}')"
+              aria-pressed="${selected}"
+              class="multi-card ${selected ? 'is-selected' : ''} w-full rounded-2xl p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="w-11 h-11 rounded-xl bg-pink-100/90 flex items-center justify-center text-2xl shrink-0">
+                  ${choice.emoji}
+                </span>
+                <span class="font-semibold text-base text-gray-900">
+                  ${escapeHtml(choice.label)}
+                </span>
+              </div>
+              <span class="check-badge w-6 h-6 rounded-lg border-2 border-pink-300 flex items-center justify-center text-xs font-bold shrink-0">
+                ${selected ? '✓' : ''}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        const countHint =
+          appState.foods.length > 0
+            ? `${appState.foods.length} ${appState.foods.length === 1 ? 'variantă selectată' : 'variante selectate'}`
+            : 'Nicio variantă selectată încă';
+
+        markup = `
+          <div class="step-anim flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-center mb-3.5">
+                <h2 class="font-display text-2xl font-bold text-gray-900 mb-1">
+                  Ce ți-ai dori să mâncăm?
+                </h2>
+                <p class="text-xs sm:text-sm text-pink-800/85 leading-snug">
+                  Alege nu cu raționamentul, dar cu inima 🫣 (poți alege una sau mai multe variante)
+                </p>
+                <span class="inline-block mt-2 text-xs font-semibold text-pink-700 bg-pink-100/85 px-3 py-1 rounded-full">
+                  ${escapeHtml(countHint)}
+                </span>
+              </div>
+
+              <div class="space-y-2.5">
+                ${foodCards}
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <button
+                type="button"
+                onclick="handleContinueFromFoods()"
+                class="btn-primary-pink w-full py-4 px-6 rounded-2xl text-white font-display font-semibold text-lg tracking-wide cursor-pointer"
+              >
+                Înainte ❤️
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (appState.step === 5) {
+        const afterCards = AFTER_DINNER_CHOICES.map((choice) => {
+          const selected = appState.afterDinner.includes(choice.id);
+          return `
+            <button
+              type="button"
+              onclick="toggleAfterDinnerChoice('${escapeAttr(choice.id)}')"
+              aria-pressed="${selected}"
+              class="multi-card ${selected ? 'is-selected' : ''} w-full rounded-2xl p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="w-11 h-11 rounded-xl bg-pink-100/90 flex items-center justify-center text-2xl shrink-0">
+                  ${choice.emoji}
+                </span>
+                <span class="font-semibold text-base text-gray-900">
+                  ${escapeHtml(choice.label)}
+                </span>
+              </div>
+              <span class="check-badge w-6 h-6 rounded-lg border-2 border-pink-300 flex items-center justify-center text-xs font-bold shrink-0">
+                ${selected ? '✓' : ''}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        const afterCountHint =
+          appState.afterDinner.length > 0
+            ? `${appState.afterDinner.length} ${appState.afterDinner.length === 1 ? 'variantă selectată' : 'variante selectate'}`
+            : 'Nicio variantă selectată încă';
+
+        markup = `
+          <div class="step-anim flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-center mb-3.5">
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-gray-900 leading-snug mb-1">
+                  Ce ți-ai dori să facem după ce luăm cina?
+                </h2>
+                <p class="text-xs sm:text-sm text-pink-800/85 leading-snug">
+                  Dacă ceva nu este prevăzut, aștept propuneri în privat 🫣 (poți alege una sau mai multe variante)
+                </p>
+                <span class="inline-block mt-2 text-xs font-semibold text-pink-700 bg-pink-100/85 px-3 py-1 rounded-full">
+                  ${escapeHtml(afterCountHint)}
+                </span>
+              </div>
+
+              <div class="space-y-2.5">
+                ${afterCards}
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <button
+                type="button"
+                onclick="handleFinalizeStep5()"
+                class="btn-primary-pink w-full py-4 px-6 rounded-2xl text-white font-display font-semibold text-lg tracking-wide cursor-pointer"
+              >
+                Finalizează ❤️
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (appState.step === 6) {
+        // Ecran final romantic — FĂRĂ buton de copiere pentru ea
+        markup = `
+          <div class="step-anim flex-1 flex flex-col justify-between text-center">
+            <div class="my-auto py-2">
+              <div class="text-5xl mb-3 pulse-love" aria-hidden="true">💖</div>
+
+              <div class="rounded-3xl bg-white border-2 border-pink-200 p-5 shadow-sm space-y-4">
+                <p class="font-display text-lg sm:text-xl font-bold text-gray-900 leading-relaxed">
+                  Îți mulțumesc din suflet că ai ales! Te iubesc mult și abia aștept întâlnirea noastră din ${DATE_INVITE}, de la ora ${TIME_INVITE}! ❤️🤗
+                </p>
+
+                <div class="h-px bg-pink-100 w-2/3 mx-auto"></div>
+
+                <p class="text-sm sm:text-base font-medium text-pink-900 leading-relaxed">
+                  Mă bucur că ai făcut alegerea 🙂 Pregătește buna dispoziție, iar eu voi veni după tine 🤗 ❤️
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <div class="text-xs text-pink-700/80 font-medium">
+                Ne vedem pe ${DATE_INVITE} la ${TIME_INVITE}! 💕
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      view.innerHTML = markup;
+    }
+
+    // Afișează sau ascunde panoul discret al proprietarului
+    function toggleOwnerDrawer(forceOpen) {
+      const drawer = document.getElementById('ownerDrawer');
+      if (!drawer) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : drawer.classList.contains('hidden');
+      if (shouldOpen) {
+        drawer.classList.remove('hidden');
+        updateOwnerWebhookStatus();
+        renderOwnerSubmissions();
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    // Randează istoricul răspunsurilor în panoul proprietarului
+    function renderOwnerSubmissions() {
+      const container = document.getElementById('ownerSubmissionsList');
+      const countLabel = document.getElementById('ownerCountLabel');
+
+      if (countLabel) {
+        const total = appState.submissions.length;
+        countLabel.textContent = `${total} ${total === 1 ? 'răspuns' : 'răspunsuri'}`;
+      }
+
+      if (!container) return;
+
+      if (appState.submissions.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-pink-50/70 border border-pink-100 p-3 text-center text-xs text-gray-600">
+            Nu există încă răspunsuri salvate. Când ea apasă „Finalizează ❤️” la pasul 5, răspunsurile vor apărea aici.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = appState.submissions
+        .map((item, idx) => {
+          const foodsStr = Array.isArray(item.foods) && item.foods.length > 0 ? item.foods.join(', ') : '—';
+          const afterStr = Array.isArray(item.afterDinner) && item.afterDinner.length > 0 ? item.afterDinner.join(', ') : '—';
+          return `
+            <article class="rounded-2xl bg-pink-50/60 border border-pink-200 p-3 text-xs space-y-1">
+              <div class="flex items-center justify-between gap-2 border-b border-pink-100 pb-1">
+                <span class="font-bold text-pink-950">Răspuns #${appState.submissions.length - idx}</span>
+                <span class="text-[11px] text-gray-500">${escapeHtml(item.submittedAt || '')}</span>
+              </div>
+              <p><span class="text-gray-500">Pas 1:</span> <strong class="text-gray-900">${escapeHtml(item.initialAnswer || '—')}</strong> • <span class="text-gray-500">Pas 2:</span> <strong class="text-gray-900">${escapeHtml(item.step2Reply || '—')}</strong></p>
+              <p><span class="text-gray-500">Data & Ora:</span> <strong class="text-gray-900">${escapeHtml(item.date || DATE_INVITE)} • ${escapeHtml(item.time || TIME_INVITE)}</strong></p>
+              <p><span class="text-gray-500">Mâncare:</span> <strong class="text-pink-800">${escapeHtml(foodsStr)}</strong></p>
+              <p><span class="text-gray-500">După cină:</span> <strong class="text-pink-800">${escapeHtml(afterStr)}</strong></p>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Șterge răspunsurile salvate local
+    function clearAllSavedResponses() {
+      appState.submissions = [];
+      try {
+        window.localStorage.removeItem(STORAGE_KEY_SUBMISSIONS);
+      } catch (err) {
+        console.error('Eroare la ștergerea din localStorage:', err);
+      }
+      renderOwnerSubmissions();
+      showFeedback('Istoricul răspunsurilor locale a fost șters.', true);
+    }
+
+    // Generează inimioare decorative pe fundal
+    function spawnHeartsBackdrop() {
+      const backdrop = document.getElementById('heartsBackdrop');
+      if (!backdrop) return;
+
+      const glyphs = ['♥', '♡', '❤'];
+      const count = 14;
+      for (let i = 0; i < count; i += 1) {
+        const span = document.createElement('span');
+        span.className = 'floating-heart';
+        span.textContent = glyphs[i % glyphs.length];
+        const leftPct = Math.round((i * 100) / count + (i % 3) * 2);
+        const durationSec = 11 + (i % 6) * 2.4;
+        const delaySec = -(i * 1.6);
+        const sizePx = 15 + (i % 4) * 5;
+
+        span.style.left = `${Math.min(95, leftPct)}%`;
+        span.style.fontSize = `${sizePx}px`;
+        span.style.animationDuration = `${durationSec}s`;
+        span.style.animationDelay = `${delaySec}s`;
+        backdrop.appendChild(span);
+      }
+    }
+
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return '';
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value).replace(/`/g, '&#96;');
+    }
+
+    // Scurtătură tastatură discretă Ctrl+Shift+O pentru modul proprietar
+    document.addEventListener('keydown', (event) => {
+      if (event.ctrlKey && event.shiftKey && (event.key === 'O' || event.key === 'o')) {
+        event.preventDefault();
+        toggleOwnerDrawer();
+      }
+    });
+
+    // Inițializare la încărcarea paginii
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedSubmissions();
+      spawnHeartsBackdrop();
+      renderCurrentStep();
+
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('owner') === '1') {
+          toggleOwnerDrawer(true);
+        }
+      } catch (err) {
+        console.error('Eroare la citirea parametrilor URL:', err);
+      }
+    });
+  </script>
+</body>
+</html>
